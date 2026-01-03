@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintenance Crew - Airport Maintenance System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        [x-cloak] { display: none !important; }
+        .mobile-frame { max-width: 480px; margin: 0 auto; min-height: 100vh; }
+        @media (min-width: 640px) { .mobile-frame { border-left: 1px solid #e5e7eb; border-right: 1px solid #e5e7eb; box-shadow: 0 0 50px rgba(0,0,0,0.1); } }
+    </style>
+</head>
+<body class="font-['Inter'] bg-gray-100" x-data="technicianApp()">
+    <div class="mobile-frame bg-gray-50 min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-gradient-to-r from-amber-500 to-orange-500 text-white px-4 py-4 sticky top-0 z-50">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center"><i class="fa-solid fa-arrow-left"></i></a>
+                <div class="text-center"><h1 class="font-bold">Maintenance Crew</h1><p class="text-xs text-amber-100">Work Orders</p></div>
+                <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center"><i class="fa-solid fa-user-gear"></i></div>
+            </div>
+        </header>
+        
+        <!-- Technician Info -->
+        <div class="bg-white px-4 py-3 border-b border-gray-200 flex items-center gap-3">
+            <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center text-amber-600 font-bold">RS</div>
+            <div><p class="font-bold text-slate-800">Rudi Santoso</p><p class="text-xs text-slate-500">TEC-015 • Shift A</p></div>
+        </div>
+        
+        <!-- Tabs -->
+        <div class="bg-white px-4 py-2 border-b border-gray-200 flex gap-2">
+            <button @click="activeTab = 'tasks'" :class="activeTab === 'tasks' ? 'bg-amber-500 text-white' : 'bg-gray-100 text-slate-600'" class="flex-1 py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2">
+                <i class="fa-solid fa-list-check"></i> My Tasks <span class="px-2 py-0.5 bg-white/20 rounded-full text-xs" x-show="activeTab === 'tasks'" x-text="activeTasks.length"></span>
+            </button>
+            <button @click="activeTab = 'history'" :class="activeTab === 'history' ? 'bg-amber-500 text-white' : 'bg-gray-100 text-slate-600'" class="flex-1 py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2">
+                <i class="fa-solid fa-clock-rotate-left"></i> History
+            </button>
+        </div>
+        
+        <!-- Content -->
+        <main class="flex-grow p-4 overflow-y-auto">
+            <!-- Active Tasks -->
+            <div x-show="activeTab === 'tasks'" class="space-y-4">
+                <template x-for="task in activeTasks" :key="task.id">
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                        <div class="p-4">
+                            <div class="flex items-start justify-between mb-3">
+                                <div><h3 class="font-bold text-slate-800" x-text="task.title"></h3><p class="text-xs text-slate-500 mt-1"><i class="fa-solid fa-location-dot mr-1"></i><span x-text="task.location"></span></p></div>
+                                <span class="px-3 py-1 text-xs font-bold rounded-full" :class="task.priority === 'high' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'" x-text="task.priority === 'high' ? 'High Priority' : 'Medium'"></span>
+                            </div>
+                            <p class="text-sm text-slate-600 mb-3" x-text="task.description"></p>
+                            <button @click="task.expanded = !task.expanded" class="w-full py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-xl font-semibold text-sm flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-pen-to-square"></i> Update Status <i class="fa-solid fa-chevron-down transition-transform" :class="{ 'rotate-180': task.expanded }"></i>
+                            </button>
+                        </div>
+                        <!-- Expanded Form -->
+                        <div x-show="task.expanded" x-collapse x-cloak class="border-t border-gray-100 p-4 bg-gray-50 space-y-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 mb-2"><i class="fa-solid fa-camera mr-1"></i> Proof of Fix</label>
+                                <label class="flex items-center justify-center gap-2 py-4 border-2 border-dashed border-amber-200 rounded-xl cursor-pointer" :class="task.photoUploaded ? 'bg-emerald-50 border-emerald-300' : 'hover:bg-amber-50'">
+                                    <template x-if="!task.photoUploaded"><div class="text-center"><i class="fa-solid fa-cloud-arrow-up text-amber-400 text-2xl mb-1"></i><p class="text-sm text-amber-600">Capture photo</p></div></template>
+                                    <template x-if="task.photoUploaded"><div class="text-center text-emerald-600"><i class="fa-solid fa-check-circle text-2xl mb-1"></i><p class="text-sm">Uploaded</p></div></template>
+                                    <input type="file" accept="image/*" capture="environment" class="hidden" @change="task.photoUploaded = true">
+                                </label>
+                            </div>
+                            <textarea x-model="task.notes" rows="2" placeholder="Work notes..." class="w-full px-4 py-3 text-sm border border-gray-200 rounded-xl resize-none"></textarea>
+                            <button @click="markAsDone(task)" :disabled="!task.photoUploaded" :class="task.photoUploaded ? 'bg-emerald-500' : 'bg-gray-300 cursor-not-allowed'" class="w-full py-4 text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-check-double"></i> Mark as Done
+                            </button>
+                        </div>
+                    </div>
+                </template>
+            </div>
+            <!-- History -->
+            <div x-show="activeTab === 'history'" class="space-y-4">
+                <template x-for="task in history" :key="task.id">
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 opacity-75">
+                        <div class="flex items-start justify-between mb-2">
+                            <div><h3 class="font-bold text-slate-800" x-text="task.title"></h3><p class="text-xs text-slate-500 mt-1" x-text="task.location"></p></div>
+                            <span class="px-3 py-1 text-xs font-bold rounded-full bg-emerald-100 text-emerald-700"><i class="fa-solid fa-check mr-1"></i> Done</span>
+                        </div>
+                        <p class="text-xs text-slate-500"><i class="fa-solid fa-check-circle text-emerald-500 mr-1"></i><span x-text="task.completedDate"></span></p>
+                    </div>
+                </template>
+            </div>
+        </main>
+    </div>
+    <!-- Success Modal -->
+    <div x-show="showSuccess" x-cloak class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center">
+            <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4"><i class="fa-solid fa-check text-3xl text-emerald-500"></i></div>
+            <h3 class="text-xl font-bold text-slate-800 mb-2">Task Completed!</h3>
+            <p class="text-sm text-slate-500 mb-4">Pekerjaan selesai dan tercatat di sistem.</p>
+            <div class="space-y-2">
+                <button @click="showSuccess = false" class="w-full py-3 bg-emerald-500 text-white rounded-xl font-semibold">Lanjut Kerja</button>
+                <a href="manager.html?page=workorders" class="block w-full py-3 bg-blue-100 text-blue-700 rounded-xl font-semibold"><i class="fa-solid fa-chart-bar mr-2"></i>Lihat di Manager</a>
+            </div>
+        </div>
+    </div>
+    <script>
+        function technicianApp() {
+            return {
+                activeTab: 'tasks', showSuccess: false,
+                tasks: [
+                    { id: 1, title: 'Perbaikan Pagar Perimeter', location: 'Area Taxiway Alpha', description: 'Lubang pagar 50cm, perlu pengelasan.', priority: 'high', expanded: false, photoUploaded: false, notes: '', status: 'active' },
+                    { id: 2, title: 'Perbaikan Edge Light', location: 'Runway 04 Threshold', description: 'Lampu tidak menyala, perlu penggantian.', priority: 'medium', expanded: false, photoUploaded: false, notes: '', status: 'active' }
+                ],
+                history: [
+                    { id: 101, title: 'Pengecatan Marking', location: 'Runway 04-22', completedDate: '28 Dec 2025' },
+                    { id: 102, title: 'Perbaikan Retakan', location: 'Apron Stand 3', completedDate: '27 Dec 2025' }
+                ],
+                get activeTasks() { return this.tasks.filter(t => t.status === 'active'); },
+                markAsDone(task) {
+                    task.status = 'completed';
+                    this.history.unshift({ id: task.id, title: task.title, location: task.location, completedDate: '30 Dec 2025' });
+                    this.showSuccess = true;
+                }
+            }
+        }
+    </script>
+</body>
+</html>

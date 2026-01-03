@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airport Maintenance System - Login</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Alpine.js CDN -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0c4a6e 100%);
+        }
+        .card-glow {
+            box-shadow: 0 0 60px rgba(59, 130, 246, 0.15);
+        }
+        .role-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .role-btn:hover {
+            transform: translateY(-4px);
+        }
+        .role-btn:active {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="font-inter gradient-bg min-h-screen flex items-center justify-center p-4">
+    
+    <!-- Background Pattern -->
+    <div class="fixed inset-0 opacity-5">
+        <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%23ffffff\" fill-opacity=\"1\"%3E%3Cpath d=\"M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+    </div>
+    
+    <!-- Login Card -->
+    <div class="relative w-full max-w-lg" x-data="{ hoveredRole: null }">
+        <div class="bg-white/10 backdrop-blur-xl rounded-3xl p-8 md:p-10 card-glow border border-white/20">
+            
+            <!-- Logo & Title -->
+            <div class="text-center mb-10">
+                <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg shadow-blue-500/30">
+                    <i class="fa-solid fa-plane-departure text-white text-3xl"></i>
+                </div>
+                <h1 class="text-2xl md:text-3xl font-bold text-white mb-2">Airport Maintenance System</h1>
+                <p class="text-blue-200/70 text-sm">Select your role to continue</p>
+            </div>
+            
+            <!-- Role Buttons -->
+            <div class="space-y-4">
+                
+                <!-- Inspector -->
+                <a href="inspector.html" 
+                   class="role-btn block w-full bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white rounded-2xl p-5 shadow-lg shadow-emerald-500/25"
+                   @mouseenter="hoveredRole = 'inspector'" 
+                   @mouseleave="hoveredRole = null">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-clipboard-check text-2xl"></i>
+                        </div>
+                        <div class="text-left flex-grow">
+                            <h3 class="font-bold text-lg">Login as Inspector</h3>
+                            <p class="text-emerald-100/80 text-sm">Daily runway & facility inspections</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-emerald-200/50"></i>
+                    </div>
+                </a>
+                
+                <!-- Maintenance Crew -->
+                <a href="technician.html" 
+                   class="role-btn block w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-2xl p-5 shadow-lg shadow-amber-500/25"
+                   @mouseenter="hoveredRole = 'technician'" 
+                   @mouseleave="hoveredRole = null">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-wrench text-2xl"></i>
+                        </div>
+                        <div class="text-left flex-grow">
+                            <h3 class="font-bold text-lg">Login as Maintenance Crew</h3>
+                            <p class="text-amber-100/80 text-sm">Repair tasks & work orders</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-amber-200/50"></i>
+                    </div>
+                </a>
+                
+                <!-- Field Manager -->
+                <a href="manager.html" 
+                   class="role-btn block w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white rounded-2xl p-5 shadow-lg shadow-blue-500/25"
+                   @mouseenter="hoveredRole = 'manager'" 
+                   @mouseleave="hoveredRole = null">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-user-tie text-2xl"></i>
+                        </div>
+                        <div class="text-left flex-grow">
+                            <h3 class="font-bold text-lg">Login as Field Manager</h3>
+                            <p class="text-blue-100/80 text-sm">Approve & assign maintenance</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-blue-200/50"></i>
+                    </div>
+                </a>
+                
+                <!-- Executive -->
+                <a href="executive.html" 
+                   class="role-btn block w-full bg-gradient-to-r from-violet-500 to-purple-600 hover:from-violet-600 hover:to-purple-700 text-white rounded-2xl p-5 shadow-lg shadow-violet-500/25"
+                   @mouseenter="hoveredRole = 'executive'" 
+                   @mouseleave="hoveredRole = null">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-chart-line text-2xl"></i>
+                        </div>
+                        <div class="text-left flex-grow">
+                            <h3 class="font-bold text-lg">Login as Executive</h3>
+                            <p class="text-violet-100/80 text-sm">Reports & analytics dashboard</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-violet-200/50"></i>
+                    </div>
+                </a>
+                
+            </div>
+            
+            <!-- Footer -->
+            <div class="mt-8 pt-6 border-t border-white/10 text-center">
+                <p class="text-blue-200/50 text-xs">
+                    <i class="fa-solid fa-shield-halved mr-1"></i>
+                    Secure Multi-Role Access Portal
+                </p>
+            </div>
+            
+        </div>
+        
+        <!-- Version -->
+        <p class="text-center text-blue-300/30 text-xs mt-4">Version 1.0.0 • © 2025 Airport Authority</p>
+    </div>
+    
+</body>
+</html>

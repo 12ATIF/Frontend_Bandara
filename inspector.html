@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspector - Formulir 01</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        [x-cloak] { display: none !important; }
+        body { font-family: 'Inter', sans-serif; }
+        .mobile-frame { max-width: 480px; margin: 0 auto; min-height: 100vh; }
+        @media (min-width: 640px) { .mobile-frame { border-left: 1px solid #e5e7eb; border-right: 1px solid #e5e7eb; box-shadow: 0 0 50px rgba(0,0,0,0.1); } }
+        .signature-area { background: repeating-linear-gradient(0deg, transparent, transparent 29px, #e5e7eb 29px, #e5e7eb 30px); }
+    </style>
+</head>
+<body class="bg-gray-100" x-data="inspectorForm()">
+    <div class="mobile-frame bg-white min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-gradient-to-r from-emerald-600 to-emerald-700 text-white px-4 py-4 sticky top-0 z-50">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center"><i class="fa-solid fa-arrow-left"></i></a>
+                <div class="text-center"><h1 class="font-bold">Formulir 01</h1><p class="text-xs text-emerald-100">Inspeksi Harian</p></div>
+                <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center"><i class="fa-solid fa-user"></i></div>
+            </div>
+        </header>
+
+        <!-- Progress -->
+        <div class="bg-emerald-50 px-4 py-3 border-b border-emerald-100">
+            <div class="flex items-center justify-between mb-2"><span class="text-xs font-medium text-emerald-700">Step <span x-text="step"></span> of 6</span><span class="text-xs text-emerald-600" x-text="Math.round((step/6)*100) + '%'"></span></div>
+            <div class="h-2 bg-emerald-100 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-emerald-500 to-emerald-400 rounded-full transition-all duration-500" :style="{ width: (step/6)*100 + '%' }"></div></div>
+            <div class="flex justify-between mt-2 text-xs text-emerald-600">
+                <span :class="step >= 1 ? 'font-bold' : ''">Info</span>
+                <span :class="step >= 2 ? 'font-bold' : ''">Runway</span>
+                <span :class="step >= 3 ? 'font-bold' : ''">Taxiway</span>
+                <span :class="step >= 4 ? 'font-bold' : ''">Apron</span>
+                <span :class="step >= 5 ? 'font-bold' : ''">Fasilitas</span>
+                <span :class="step >= 6 ? 'font-bold' : ''">TTD</span>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="flex-grow overflow-y-auto pb-24 px-4 py-4">
+
+            <!-- STEP 1: Header & Info -->
+            <div x-show="step === 1" class="space-y-4">
+                <div class="bg-gradient-to-br from-emerald-50 to-white rounded-2xl p-5 border border-emerald-100">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-emerald-500 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/30"><i class="fa-solid fa-clipboard-list text-white text-xl"></i></div>
+                        <div><h2 class="font-bold text-slate-800">Informasi Inspeksi</h2><p class="text-xs text-slate-500">Data dasar pemeriksaan</p></div>
+                    </div>
+                    <div class="space-y-4">
+                        <div><label class="block text-xs font-medium text-slate-600 mb-2">Tanggal</label><div class="flex items-center gap-3 bg-gray-100 rounded-xl px-4 py-3 border border-gray-200"><i class="fa-regular fa-calendar text-emerald-500"></i><span class="text-slate-800" x-text="currentDate"></span></div></div>
+                        <div><label class="block text-xs font-medium text-slate-600 mb-2">Shift</label><div class="grid grid-cols-2 gap-2"><button type="button" @click="shift = 'pagi'" :class="shift === 'pagi' ? 'bg-emerald-500 text-white ring-2 ring-emerald-300' : 'bg-white text-slate-600 border border-gray-200'" class="py-3 rounded-xl font-medium transition-all"><i class="fa-solid fa-sun mr-2"></i>Pagi</button><button type="button" @click="shift = 'sore'" :class="shift === 'sore' ? 'bg-emerald-500 text-white ring-2 ring-emerald-300' : 'bg-white text-slate-600 border border-gray-200'" class="py-3 rounded-xl font-medium transition-all"><i class="fa-solid fa-moon mr-2"></i>Sore</button></div></div>
+                        <div><label class="block text-xs font-medium text-slate-600 mb-2">Cuaca</label><div class="grid grid-cols-2 gap-2"><button type="button" @click="weather = 'cerah'" :class="weather === 'cerah' ? 'bg-amber-500 text-white ring-2 ring-amber-300' : 'bg-white text-slate-600 border border-gray-200'" class="py-3 rounded-xl font-medium transition-all"><i class="fa-solid fa-sun mr-2"></i>Cerah</button><button type="button" @click="weather = 'hujan'" :class="weather === 'hujan' ? 'bg-blue-500 text-white ring-2 ring-blue-300' : 'bg-white text-slate-600 border border-gray-200'" class="py-3 rounded-xl font-medium transition-all"><i class="fa-solid fa-cloud-rain mr-2"></i>Hujan</button></div></div>
+                        <div><label class="block text-xs font-medium text-slate-600 mb-2">Waktu Inspeksi</label><input type="time" x-model="inspectionTime" value="06:00" class="w-full bg-white rounded-xl px-4 py-3 border border-gray-200 text-slate-800"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: Runway 04-22 -->
+            <div x-show="step === 2" x-cloak class="space-y-3">
+                <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl p-4 text-white mb-4"><div class="flex items-center gap-3"><div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center"><i class="fa-solid fa-road text-xl"></i></div><div><h2 class="font-bold">Runway 04-22</h2><p class="text-xs text-blue-100">15 item inspeksi</p></div></div></div>
+                <template x-for="item in runwayItems" :key="item.id"><div class="bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
+                    <p class="text-sm font-medium text-slate-700 mb-3" x-text="item.label"></p>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" @click="item.status = 'baik'" :class="item.status === 'baik' ? 'bg-emerald-500 text-white shadow-lg' : 'bg-gray-100 text-slate-600'" class="py-3 rounded-xl font-medium text-xs flex flex-col items-center gap-1 transition-all"><i class="fa-solid fa-circle-check text-lg"></i><span>Baik</span></button>
+                        <button type="button" @click="item.status = 'perbaikan'" :class="item.status === 'perbaikan' ? 'bg-amber-500 text-white shadow-lg' : 'bg-gray-100 text-slate-600'" class="py-3 rounded-xl font-medium text-xs flex flex-col items-center gap-1 transition-all"><i class="fa-solid fa-wrench text-lg"></i><span>Perbaikan</span></button>
+                        <button type="button" @click="item.status = 'darurat'" :class="item.status === 'darurat' ? 'bg-red-500 text-white shadow-lg' : 'bg-gray-100 text-slate-600'" class="py-3 rounded-xl font-medium text-xs flex flex-col items-center gap-1 transition-all"><i class="fa-solid fa-triangle-exclamation text-lg"></i><span>Darurat</span></button>
+                    </div>
+                    <div x-show="item.status === 'perbaikan' || item.status === 'darurat'" x-collapse x-cloak class="mt-3 pt-3 border-t border-gray-100 space-y-2">
+                        <label class="flex items-center justify-center gap-2 py-3 border-2 border-dashed rounded-xl cursor-pointer hover:bg-gray-50" :class="item.status === 'darurat' ? 'border-red-200' : 'border-amber-200'"><i class="fa-solid fa-camera" :class="item.status === 'darurat' ? 'text-red-400' : 'text-amber-400'"></i><span class="text-sm" :class="item.status === 'darurat' ? 'text-red-500' : 'text-amber-500'" x-text="item.photo ? 'Foto terupload' : 'Ambil Foto'"></span><input type="file" accept="image/*" capture="environment" class="hidden" @change="item.photo = true"></label>
+                        <textarea x-model="item.notes" placeholder="Keterangan..." rows="2" class="w-full px-3 py-2 text-sm border rounded-xl resize-none" :class="item.status === 'darurat' ? 'border-red-200' : 'border-amber-200'"></textarea>
+                    </div>
+                </div></template>
+            </div>
+
+            <!-- STEP 3: Taxiway -->
+            <div x-show="step === 3" x-cloak class="space-y-3">
+                <div class="bg-gradient-to-r from-amber-500 to-orange-500 rounded-2xl p-4 text-white mb-4"><div class="flex items-center gap-3"><div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center"><i class="fa-solid fa-shuffle text-xl"></i></div><div><h2 class="font-bold">Taxiway (A-L)</h2><p class="text-xs text-amber-100">14 item inspeksi</p></div></div></div>
+                <template x-for="item in taxiwayItems" :key="item.id"><div class="bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
+                    <p class="text-sm font-medium text-slate-700 mb-3" x-text="item.label"></p>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" @click="item.status = 'baik'" :class="item.status === 'baik' ? 'bg-emerald-500 text-white shadow-lg' : 'bg-gray-100 text-slate-600'" class="py-3 rounded-xl font-medium text-xs flex flex-col items-center gap-1 transition-all"><i class="fa-solid fa-circle-check text-lg"></i><span>Baik</span></button>
+                        <button type="button" @click="item.status = 'perbaikan'" :class="item.status === 'perbaikan' ? 'bg-amber-500 text-white shadow-lg' : 'bg-gray-100 text-slate-600'" class="py-3 rounded-xl font-medium text-xs flex flex-col items-center gap-1 transition-all"><i class="fa-solid fa-wrench text-lg"></i><span>Perbaikan</span></button>
+                        <button type="button" @click="item.status = 'darurat'" :class="item.status === 'darurat' ? 'bg-red-500 text-white shadow-lg' : 'bg-gray-100 text-slate-600'" class="py-3 rounded-xl font-medium text-xs flex flex-col items-center gap-1 transition-all"><i class="fa-solid fa-triangle-exclamation text-lg"></i><span>Darurat</span></button>
+                    </div>
+                    <div x-show="item.status === 'perbaikan' || item.status === 'darurat'" x-collapse x-cloak class="mt-3 pt-3 border-t border-gray-100 space-y-2">
+                        <label class="flex items-center justify-center gap-2 py-3 border-2 border-dashed rounded-xl cursor-pointer hover:bg-gray-50" :class="item.status === 'darurat' ? 'border-red-200' : 'border-amber-200'"><i class="fa-solid fa-camera" :class="item.status === 'darurat' ? 'text-red-400' : 'text-amber-400'"></i><span class="text-sm" :class="item.status === 'darurat' ? 'text-red-500' : 'text-amber-500'" x-text="item.photo ? 'Foto terupload' : 'Ambil Foto'"></span><input type="file" accept="image/*" capture="environment" class="hidden" @change="item.photo = true"></label>
+                        <textarea x-model="item.notes" placeholder="Keterangan..." rows="2" class="w-full px-3 py-2 text-sm border rounded-xl resize-none" :class="item.status === 'darurat' ? 'border-red-200' : 'border-amber-200'"></textarea>
+                    </div>
+                </div></template>
+            </div>
+
+            <!-- STEP 4: Apron -->
+            <div x-show="step === 4" x-cloak class="space-y-3">
+                <div class="bg-gradient-to-r from-violet-500 to-purple-600 rounded-2xl p-4 text-white mb-4"><div class="flex items-center gap-3"><div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center"><i class="fa-solid fa-plane text-xl"></i></div><div><h2 class="font-bold">Apron</h2><p class="text-xs text-violet-100">9 item inspeksi</p></div></div></div>
+                <template x-for="item in apronItems" :key="item.id"><div class="bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
+                    <p class="text-sm font-medium text-slate-700 mb-3" x-text="item.label"></p>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" @click="item.status = 'baik'" :class="item.status === 'baik' ? 'bg-emerald-500 text-white shadow-lg' : 'bg-gray-100 text-slate-600'" class="py-3 rounded-xl font-medium text-xs flex flex-col items-center gap-1 transition-all"><i class="fa-solid fa-circle-check text-lg"></i><span>Baik</span></button>
+                        <button type="button" @click="item.status = 'perbaikan'" :class="item.status === 'perbaikan' ? 'bg-amber-500 text-white shadow-lg' : 'bg-gray-100 text-slate-600'" class="py-3 rounded-xl font-medium text-xs flex flex-col items-center gap-1 transition-all"><i class="fa-solid fa-wrench text-lg"></i><span>Perbaikan</span></button>
+                        <button type="button" @click="item.status = 'darurat'" :class="item.status === 'darurat' ? 'bg-red-500 text-white shadow-lg' : 'bg-gray-100 text-slate-600'" class="py-3 rounded-xl font-medium text-xs flex flex-col items-center gap-1 transition-all"><i class="fa-solid fa-triangle-exclamation text-lg"></i><span>Darurat</span></button>
+                    </div>
+                    <div x-show="item.status === 'perbaikan' || item.status === 'darurat'" x-collapse x-cloak class="mt-3 pt-3 border-t border-gray-100 space-y-2">
+                        <label class="flex items-center justify-center gap-2 py-3 border-2 border-dashed rounded-xl cursor-pointer hover:bg-gray-50" :class="item.status === 'darurat' ? 'border-red-200' : 'border-amber-200'"><i class="fa-solid fa-camera" :class="item.status === 'darurat' ? 'text-red-400' : 'text-amber-400'"></i><span class="text-sm" :class="item.status === 'darurat' ? 'text-red-500' : 'text-amber-500'" x-text="item.photo ? 'Foto terupload' : 'Ambil Foto'"></span><input type="file" accept="image/*" capture="environment" class="hidden" @change="item.photo = true"></label>
+                        <textarea x-model="item.notes" placeholder="Keterangan..." rows="2" class="w-full px-3 py-2 text-sm border rounded-xl resize-none" :class="item.status === 'darurat' ? 'border-red-200' : 'border-amber-200'"></textarea>
+                    </div>
+                </div></template>
+            </div>
+
+            <!-- STEP 5: Facilities -->
+            <div x-show="step === 5" x-cloak class="space-y-4">
+                <!-- Drainase -->
+                <div class="bg-gradient-to-r from-teal-500 to-teal-600 rounded-2xl p-4 text-white"><div class="flex items-center gap-3"><div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center"><i class="fa-solid fa-water text-xl"></i></div><div><h2 class="font-bold">Drainase</h2></div></div></div>
+                <template x-for="item in drainaseItems" :key="item.id"><div class="bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
+                    <p class="text-sm font-medium text-slate-700 mb-3" x-text="item.label"></p>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" @click="item.status = 'baik'" :class="item.status === 'baik' ? 'bg-emerald-500 text-white shadow-lg' : 'bg-gray-100 text-slate-600'" class="py-3 rounded-xl font-medium text-xs flex flex-col items-center gap-1"><i class="fa-solid fa-circle-check text-lg"></i><span>Baik</span></button>
+                        <button type="button" @click="item.status = 'perbaikan'" :class="item.status === 'perbaikan' ? 'bg-amber-500 text-white shadow-lg' : 'bg-gray-100 text-slate-600'" class="py-3 rounded-xl font-medium text-xs flex flex-col items-center gap-1"><i class="fa-solid fa-wrench text-lg"></i><span>Perbaikan</span></button>
+                        <button type="button" @click="item.status = 'darurat'" :class="item.status === 'darurat' ? 'bg-red-500 text-white shadow-lg' : 'bg-gray-100 text-slate-600'" class="py-3 rounded-xl font-medium text-xs flex flex-col items-center gap-1"><i class="fa-solid fa-triangle-exclamation text-lg"></i><span>Darurat</span></button>
+                    </div>
+                    <div x-show="item.status === 'perbaikan' || item.status === 'darurat'" x-collapse x-cloak class="mt-3 pt-3 border-t border-gray-100 space-y-2">
+                        <label class="flex items-center justify-center gap-2 py-3 border-2 border-dashed rounded-xl cursor-pointer" :class="item.status === 'darurat' ? 'border-red-200' : 'border-amber-200'"><i class="fa-solid fa-camera" :class="item.status === 'darurat' ? 'text-red-400' : 'text-amber-400'"></i><span class="text-sm" :class="item.status === 'darurat' ? 'text-red-500' : 'text-amber-500'" x-text="item.photo ? 'Foto terupload' : 'Ambil Foto'"></span><input type="file" accept="image/*" capture="environment" class="hidden" @change="item.photo = true"></label>
+                        <textarea x-model="item.notes" placeholder="Keterangan..." rows="2" class="w-full px-3 py-2 text-sm border rounded-xl resize-none" :class="item.status === 'darurat' ? 'border-red-200' : 'border-amber-200'"></textarea>
+                    </div>
+                </div></template>
+
+                <!-- Pagar -->
+                <div class="bg-gradient-to-r from-slate-600 to-slate-700 rounded-2xl p-4 text-white mt-4"><div class="flex items-center gap-3"><div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center"><i class="fa-solid fa-fence text-xl"></i></div><div><h2 class="font-bold">Pagar Perimeter</h2></div></div></div>
+                <template x-for="item in pagarItems" :key="item.id"><div class="bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
+                    <p class="text-sm font-medium text-slate-700 mb-3" x-text="item.label"></p>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" @click="item.status = 'baik'" :class="item.status === 'baik' ? 'bg-emerald-500 text-white shadow-lg' : 'bg-gray-100 text-slate-600'" class="py-3 rounded-xl font-medium text-xs flex flex-col items-center gap-1"><i class="fa-solid fa-circle-check text-lg"></i><span>Baik</span></button>
+                        <button type="button" @click="item.status = 'perbaikan'" :class="item.status === 'perbaikan' ? 'bg-amber-500 text-white shadow-lg' : 'bg-gray-100 text-slate-600'" class="py-3 rounded-xl font-medium text-xs flex flex-col items-center gap-1"><i class="fa-solid fa-wrench text-lg"></i><span>Perbaikan</span></button>
+                        <button type="button" @click="item.status = 'darurat'" :class="item.status === 'darurat' ? 'bg-red-500 text-white shadow-lg' : 'bg-gray-100 text-slate-600'" class="py-3 rounded-xl font-medium text-xs flex flex-col items-center gap-1"><i class="fa-solid fa-triangle-exclamation text-lg"></i><span>Darurat</span></button>
+                    </div>
+                    <div x-show="item.status === 'perbaikan' || item.status === 'darurat'" x-collapse x-cloak class="mt-3 pt-3 border-t border-gray-100 space-y-2">
+                        <label class="flex items-center justify-center gap-2 py-3 border-2 border-dashed rounded-xl cursor-pointer" :class="item.status === 'darurat' ? 'border-red-200' : 'border-amber-200'"><i class="fa-solid fa-camera" :class="item.status === 'darurat' ? 'text-red-400' : 'text-amber-400'"></i><span class="text-sm" :class="item.status === 'darurat' ? 'text-red-500' : 'text-amber-500'" x-text="item.photo ? 'Foto terupload' : 'Ambil Foto'"></span><input type="file" accept="image/*" capture="environment" class="hidden" @change="item.photo = true"></label>
+                        <textarea x-model="item.notes" placeholder="Keterangan..." rows="2" class="w-full px-3 py-2 text-sm border rounded-xl resize-none" :class="item.status === 'darurat' ? 'border-red-200' : 'border-amber-200'"></textarea>
+                    </div>
+                </div></template>
+
+                <!-- Obstacle -->
+                <div class="bg-gradient-to-r from-indigo-500 to-indigo-600 rounded-2xl p-4 text-white mt-4"><div class="flex items-center gap-3"><div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center"><i class="fa-solid fa-mountain text-xl"></i></div><div><h2 class="font-bold">Obstacle Limitation</h2></div></div></div>
+                <template x-for="item in obstacleItems" :key="item.id"><div class="bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
+                    <p class="text-sm font-medium text-slate-700 mb-3" x-text="item.label"></p>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" @click="item.status = 'baik'" :class="item.status === 'baik' ? 'bg-emerald-500 text-white shadow-lg' : 'bg-gray-100 text-slate-600'" class="py-3 rounded-xl font-medium text-xs flex flex-col items-center gap-1"><i class="fa-solid fa-circle-check text-lg"></i><span>Baik</span></button>
+                        <button type="button" @click="item.status = 'perbaikan'" :class="item.status === 'perbaikan' ? 'bg-amber-500 text-white shadow-lg' : 'bg-gray-100 text-slate-600'" class="py-3 rounded-xl font-medium text-xs flex flex-col items-center gap-1"><i class="fa-solid fa-wrench text-lg"></i><span>Perbaikan</span></button>
+                        <button type="button" @click="item.status = 'darurat'" :class="item.status === 'darurat' ? 'bg-red-500 text-white shadow-lg' : 'bg-gray-100 text-slate-600'" class="py-3 rounded-xl font-medium text-xs flex flex-col items-center gap-1"><i class="fa-solid fa-triangle-exclamation text-lg"></i><span>Darurat</span></button>
+                    </div>
+                    <div x-show="item.status === 'perbaikan' || item.status === 'darurat'" x-collapse x-cloak class="mt-3 pt-3 border-t border-gray-100 space-y-2">
+                        <label class="flex items-center justify-center gap-2 py-3 border-2 border-dashed rounded-xl cursor-pointer" :class="item.status === 'darurat' ? 'border-red-200' : 'border-amber-200'"><i class="fa-solid fa-camera" :class="item.status === 'darurat' ? 'text-red-400' : 'text-amber-400'"></i><span class="text-sm" :class="item.status === 'darurat' ? 'text-red-500' : 'text-amber-500'" x-text="item.photo ? 'Foto terupload' : 'Ambil Foto'"></span><input type="file" accept="image/*" capture="environment" class="hidden" @change="item.photo = true"></label>
+                        <textarea x-model="item.notes" placeholder="Keterangan..." rows="2" class="w-full px-3 py-2 text-sm border rounded-xl resize-none" :class="item.status === 'darurat' ? 'border-red-200' : 'border-amber-200'"></textarea>
+                    </div>
+                </div></template>
+            </div>
+
+            <!-- STEP 6: Signature -->
+            <div x-show="step === 6" x-cloak class="space-y-4">
+                <!-- Summary -->
+                <div class="bg-gradient-to-br from-slate-50 to-white rounded-2xl p-5 border border-slate-200">
+                    <h3 class="font-bold text-slate-800 mb-4"><i class="fa-solid fa-chart-pie text-emerald-500 mr-2"></i>Ringkasan Inspeksi</h3>
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="bg-emerald-50 rounded-xl p-3 text-center"><p class="text-2xl font-bold text-emerald-600" x-text="baikCount"></p><p class="text-xs text-emerald-700">Baik</p></div>
+                        <div class="bg-amber-50 rounded-xl p-3 text-center"><p class="text-2xl font-bold text-amber-600" x-text="perbaikanCount"></p><p class="text-xs text-amber-700">Perbaikan</p></div>
+                        <div class="bg-red-50 rounded-xl p-3 text-center"><p class="text-2xl font-bold text-red-600" x-text="daruratCount"></p><p class="text-xs text-red-700">Darurat</p></div>
+                    </div>
+                </div>
+
+                <!-- Officer Name -->
+                <div class="bg-white rounded-2xl p-5 border border-gray-100">
+                    <label class="block text-xs font-medium text-slate-600 mb-2">Nama Petugas</label>
+                    <input type="text" x-model="officerName" placeholder="Masukkan nama lengkap..." class="w-full bg-gray-50 rounded-xl px-4 py-3 border border-gray-200 text-slate-800">
+                </div>
+
+                <!-- Signature -->
+                <div class="bg-gradient-to-br from-indigo-50 to-white rounded-2xl p-5 border border-indigo-100">
+                    <h3 class="font-bold text-slate-800 mb-4"><i class="fa-solid fa-signature text-indigo-500 mr-2"></i>Tanda Tangan Digital</h3>
+                    <div class="signature-area border-2 border-dashed border-indigo-200 rounded-xl h-32 flex items-center justify-center cursor-crosshair" @click="signatureSigned = true">
+                        <template x-if="!signatureSigned"><div class="text-center"><i class="fa-solid fa-pen-fancy text-2xl text-indigo-300 mb-1"></i><p class="text-sm text-indigo-400">Ketuk untuk tanda tangan</p></div></template>
+                        <template x-if="signatureSigned"><div class="text-center"><p class="text-xl font-bold italic text-indigo-700" x-text="officerName || 'Petugas'"></p><p class="text-xs text-indigo-400" x-text="signatureTime"></p></div></template>
+                    </div>
+                    <button type="button" @click="signatureSigned = false" x-show="signatureSigned" class="mt-2 text-sm text-indigo-500 hover:text-indigo-700"><i class="fa-solid fa-eraser mr-1"></i> Hapus TTD</button>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Sticky Footer -->
+        <footer class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-gray-200 p-4 z-40" style="max-width: 480px; margin: 0 auto;">
+            <div class="flex gap-3">
+                <button type="button" @click="step--" x-show="step > 1" class="flex-1 py-4 bg-gray-100 text-slate-700 rounded-xl font-semibold flex items-center justify-center gap-2"><i class="fa-solid fa-arrow-left"></i> Kembali</button>
+                <button type="button" @click="step++" x-show="step < 6" class="flex-1 py-4 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white rounded-xl font-semibold flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/30">Lanjut <i class="fa-solid fa-arrow-right"></i></button>
+                <button type="button" @click="submitForm()" x-show="step === 6" :disabled="!canSubmit" :class="canSubmit ? 'bg-gradient-to-r from-emerald-500 to-emerald-600 shadow-lg shadow-emerald-500/30' : 'bg-gray-300'" class="flex-1 py-4 text-white rounded-xl font-semibold flex items-center justify-center gap-2"><i class="fa-solid fa-paper-plane"></i> Kirim</button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Success Modal -->
+    <div x-show="showSuccess" x-cloak class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center">
+            <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4"><i class="fa-solid fa-check text-3xl text-emerald-500"></i></div>
+            <h3 class="text-xl font-bold text-slate-800 mb-2">Berhasil Terkirim!</h3>
+            <p class="text-sm text-slate-500 mb-4">Laporan inspeksi telah dikirim ke Field Manager untuk review dan approval.</p>
+            <div class="space-y-2">
+                <a href="manager.html" class="block w-full py-3 bg-blue-500 text-white rounded-xl font-semibold"><i class="fa-solid fa-user-tie mr-2"></i>Lihat Status di Manager</a>
+                <a href="index.html" class="block w-full py-3 bg-gray-100 text-slate-700 rounded-xl font-semibold">Kembali ke Beranda</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function inspectorForm() {
+            return {
+                step: 1,
+                shift: 'pagi', weather: 'cerah', inspectionTime: '06:00',
+                officerName: '', signatureSigned: false, signatureTime: '', showSuccess: false,
+                currentDate: new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }),
+                runwayItems: [
+                    { id: 'r1', label: 'Kerusakan Permukaan Perkerasan', status: null, notes: '', photo: false },
+                    { id: 'r2', label: 'Rambu dan Marka', status: null, notes: '', photo: false },
+                    { id: 'r3', label: 'FOD (Foreign Object Debris)', status: null, notes: '', photo: false },
+                    { id: 'r4', label: 'Kontaminan', status: null, notes: '', photo: false },
+                    { id: 'r5', label: 'Keberadaan Air (GRF)', status: null, notes: '', photo: false },
+                    { id: 'r6', label: 'Rubber Deposit', status: null, notes: '', photo: false },
+                    { id: 'r7', label: 'Tumpahan Oli', status: null, notes: '', photo: false },
+                    { id: 'r8', label: 'Runway Strip/RESA', status: null, notes: '', photo: false },
+                    { id: 'r9', label: 'Ketinggian Rumput', status: null, notes: '', photo: false },
+                    { id: 'r10', label: 'Tanah Tergerus', status: null, notes: '', photo: false },
+                    { id: 'r11', label: 'Genangan Air', status: null, notes: '', photo: false },
+                    { id: 'r12', label: 'Obstacle/Galian', status: null, notes: '', photo: false },
+                    { id: 'r13', label: 'Area Pekerjaan', status: null, notes: '', photo: false },
+                    { id: 'r14', label: 'Hewan Liar', status: null, notes: '', photo: false },
+                    { id: 'r15', label: 'NOTAM Active', status: null, notes: '', photo: false }
+                ],
+                taxiwayItems: [
+                    { id: 't1', label: 'Kerusakan Permukaan', status: null, notes: '', photo: false },
+                    { id: 't2', label: 'Rambu/Marka', status: null, notes: '', photo: false },
+                    { id: 't3', label: 'FOD', status: null, notes: '', photo: false },
+                    { id: 't4', label: 'Kontaminan', status: null, notes: '', photo: false },
+                    { id: 't5', label: 'Keberadaan Air', status: null, notes: '', photo: false },
+                    { id: 't6', label: 'Tumpahan Oli', status: null, notes: '', photo: false },
+                    { id: 't7', label: 'Taxiway Strip', status: null, notes: '', photo: false },
+                    { id: 't8', label: 'Ketinggian Rumput', status: null, notes: '', photo: false },
+                    { id: 't9', label: 'Tanah Tergerus', status: null, notes: '', photo: false },
+                    { id: 't10', label: 'Genangan Air', status: null, notes: '', photo: false },
+                    { id: 't11', label: 'Obstacle/Galian', status: null, notes: '', photo: false },
+                    { id: 't12', label: 'Area Pekerjaan', status: null, notes: '', photo: false },
+                    { id: 't13', label: 'Hewan Liar', status: null, notes: '', photo: false },
+                    { id: 't14', label: 'NOTAM Active', status: null, notes: '', photo: false }
+                ],
+                apronItems: [
+                    { id: 'a1', label: 'Kerusakan Permukaan', status: null, notes: '', photo: false },
+                    { id: 'a2', label: 'Rambu/Marka', status: null, notes: '', photo: false },
+                    { id: 'a3', label: 'FOD', status: null, notes: '', photo: false },
+                    { id: 'a4', label: 'Kontaminan', status: null, notes: '', photo: false },
+                    { id: 'a5', label: 'Keberadaan Air', status: null, notes: '', photo: false },
+                    { id: 'a6', label: 'Tumpahan Oli', status: null, notes: '', photo: false },
+                    { id: 'a7', label: 'Area Pekerjaan', status: null, notes: '', photo: false },
+                    { id: 'a8', label: 'Hewan Liar', status: null, notes: '', photo: false },
+                    { id: 'a9', label: 'NOTAM Active', status: null, notes: '', photo: false }
+                ],
+                drainaseItems: [
+                    { id: 'd1', label: 'Saluran Terbuka', status: null, notes: '', photo: false },
+                    { id: 'd2', label: 'Saluran Tertutup', status: null, notes: '', photo: false }
+                ],
+                pagarItems: [
+                    { id: 'p1', label: 'Kerusakan Pagar', status: null, notes: '', photo: false },
+                    { id: 'p2', label: 'Jarak Bebas Pagar', status: null, notes: '', photo: false }
+                ],
+                obstacleItems: [
+                    { id: 'o1', label: 'Permukaan Transisi', status: null, notes: '', photo: false },
+                    { id: 'o2', label: 'Inner Horizontal', status: null, notes: '', photo: false }
+                ],
+                get allItems() { return [...this.runwayItems, ...this.taxiwayItems, ...this.apronItems, ...this.drainaseItems, ...this.pagarItems, ...this.obstacleItems]; },
+                get baikCount() { return this.allItems.filter(i => i.status === 'baik').length; },
+                get perbaikanCount() { return this.allItems.filter(i => i.status === 'perbaikan').length; },
+                get daruratCount() { return this.allItems.filter(i => i.status === 'darurat').length; },
+                get canSubmit() { return this.signatureSigned && this.officerName.trim() !== ''; },
+                submitForm() {
+                    this.signatureTime = new Date().toLocaleString('id-ID');
+                    this.showSuccess = true;
+                }
+            }
+        }
+    </script>
+</body>
+</html>

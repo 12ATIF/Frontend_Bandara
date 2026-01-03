@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Field Manager - Airport Maintenance System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { 'inter': ['Inter', 'sans-serif'] } } } }
+    </script>
+    <style>[x-cloak] { display: none !important; }</style>
+</head>
+<body class="font-inter bg-gray-100" x-data="managerDashboard()">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-gradient-to-b from-slate-800 to-slate-900 text-white flex-shrink-0 hidden lg:flex flex-col">
+            <div class="p-6 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-blue-500 rounded-xl flex items-center justify-center"><i class="fa-solid fa-plane-departure text-white"></i></div>
+                    <div><h1 class="font-bold text-sm">Airport Maintenance</h1><p class="text-xs text-slate-400">Manager Portal</p></div>
+                </div>
+            </div>
+            <nav class="flex-grow p-4">
+                <ul class="space-y-2">
+                    <li><button @click="activePage = 'dashboard'" :class="activePage === 'dashboard' ? 'bg-blue-500/20 text-blue-400' : 'text-slate-400 hover:bg-white/5'" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-colors"><i class="fa-solid fa-gauge-high"></i><span class="text-sm font-medium">Dashboard</span></button></li>
+                    <li><button @click="activePage = 'inspections'" :class="activePage === 'inspections' ? 'bg-blue-500/20 text-blue-400' : 'text-slate-400 hover:bg-white/5'" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-colors"><i class="fa-solid fa-clipboard-list"></i><span class="text-sm">Inspections</span></button></li>
+                    <li><button @click="activePage = 'workorders'" :class="activePage === 'workorders' ? 'bg-blue-500/20 text-blue-400' : 'text-slate-400 hover:bg-white/5'" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-colors"><i class="fa-solid fa-wrench"></i><span class="text-sm">Work Orders</span></button></li>
+                    <li><button @click="activePage = 'technicians'" :class="activePage === 'technicians' ? 'bg-blue-500/20 text-blue-400' : 'text-slate-400 hover:bg-white/5'" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-colors"><i class="fa-solid fa-users"></i><span class="text-sm">Technicians</span></button></li>
+                    <li><button @click="activePage = 'reports'" :class="activePage === 'reports' ? 'bg-blue-500/20 text-blue-400' : 'text-slate-400 hover:bg-white/5'" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-colors"><i class="fa-solid fa-chart-bar"></i><span class="text-sm">Reports</span></button></li>
+                </ul>
+            </nav>
+            <div class="p-4 border-t border-white/10"><a href="index.html" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-white/5 rounded-xl transition-colors"><i class="fa-solid fa-arrow-right-from-bracket"></i><span class="text-sm">Logout</span></a></div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-grow flex flex-col">
+            <!-- Header -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+                <div>
+                    <h1 class="text-xl font-bold text-slate-800" x-text="pageTitle"></h1>
+                    <p class="text-sm text-slate-500">Welcome back, Pak Budi</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="relative p-2 text-slate-500 hover:bg-gray-100 rounded-xl"><i class="fa-solid fa-bell text-lg"></i><span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span></button>
+                    <div class="w-10 h-10 bg-blue-500 rounded-xl flex items-center justify-center text-white font-bold">B</div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <main class="flex-grow p-6 overflow-y-auto">
+                
+                <!-- DASHBOARD PAGE -->
+                <div x-show="activePage === 'dashboard'">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                        <div class="bg-gradient-to-br from-amber-500 to-orange-500 rounded-2xl p-6 text-white shadow-lg"><div class="flex items-center justify-between"><div><p class="text-amber-100 text-sm mb-1">Waiting Approval</p><p class="text-4xl font-bold">1</p></div><div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center"><i class="fa-solid fa-clock text-2xl"></i></div></div></div>
+                        <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-6 text-white shadow-lg"><div class="flex items-center justify-between"><div><p class="text-blue-100 text-sm mb-1">Active Repairs</p><p class="text-4xl font-bold">3</p></div><div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center"><i class="fa-solid fa-wrench text-2xl"></i></div></div></div>
+                        <div class="bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-2xl p-6 text-white shadow-lg"><div class="flex items-center justify-between"><div><p class="text-emerald-100 text-sm mb-1">Technicians On-Duty</p><p class="text-4xl font-bold">18</p></div><div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center"><i class="fa-solid fa-users text-2xl"></i></div></div></div>
+                    </div>
+                    <!-- Quick Links to Other Portals -->
+                    <div class="bg-gradient-to-r from-slate-50 to-slate-100 rounded-2xl p-4 mb-6 border border-slate-200">
+                        <p class="text-xs font-semibold text-slate-500 mb-3"><i class="fa-solid fa-link mr-1"></i>AKSES CEPAT KE PORTAL LAIN</p>
+                        <div class="grid grid-cols-3 gap-3">
+                            <a href="inspector.html" class="flex items-center gap-2 bg-white rounded-xl p-3 border border-gray-100 hover:border-emerald-200 hover:bg-emerald-50 transition-all"><div class="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center"><i class="fa-solid fa-clipboard-list text-emerald-600 text-sm"></i></div><div><p class="text-xs font-semibold text-slate-700">Inspector</p><p class="text-[10px] text-slate-400">Form Entry</p></div></a>
+                            <a href="technician.html" class="flex items-center gap-2 bg-white rounded-xl p-3 border border-gray-100 hover:border-amber-200 hover:bg-amber-50 transition-all"><div class="w-8 h-8 bg-amber-100 rounded-lg flex items-center justify-center"><i class="fa-solid fa-wrench text-amber-600 text-sm"></i></div><div><p class="text-xs font-semibold text-slate-700">Technician</p><p class="text-[10px] text-slate-400">Work Orders</p></div></a>
+                            <a href="executive.html" class="flex items-center gap-2 bg-white rounded-xl p-3 border border-gray-100 hover:border-violet-200 hover:bg-violet-50 transition-all"><div class="w-8 h-8 bg-violet-100 rounded-lg flex items-center justify-center"><i class="fa-solid fa-chart-line text-violet-600 text-sm"></i></div><div><p class="text-xs font-semibold text-slate-700">Executive</p><p class="text-[10px] text-slate-400">Dashboard</p></div></a>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between"><h2 class="font-bold text-slate-800"><i class="fa-solid fa-clipboard-list text-blue-500 mr-2"></i>Recent Inspections</h2><button @click="activePage = 'inspections'" class="text-sm text-blue-500 hover:text-blue-700 font-medium">View All <i class="fa-solid fa-arrow-right ml-1"></i></button></div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full"><thead class="bg-gray-50"><tr><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Date</th><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Shift</th><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Inspector</th><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Status</th><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Action</th></tr></thead>
+                            <tbody class="divide-y divide-gray-100"><template x-for="inspection in inspections.slice(0,3)" :key="inspection.id"><tr class="hover:bg-gray-50"><td class="px-6 py-4 text-sm text-slate-800" x-text="inspection.date"></td><td class="px-6 py-4 text-sm text-slate-600" x-text="'Shift ' + inspection.shift"></td><td class="px-6 py-4"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center text-emerald-600 font-bold text-sm" x-text="inspection.inspector.charAt(0)"></div><span class="text-sm text-slate-800" x-text="inspection.inspector"></span></div></td><td class="px-6 py-4"><span class="px-3 py-1 text-xs font-medium rounded-full" :class="{'bg-amber-100 text-amber-700': inspection.status === 'pending','bg-emerald-100 text-emerald-700': inspection.status === 'approved','bg-blue-100 text-blue-700': inspection.status === 'assigned'}" x-text="inspection.status.charAt(0).toUpperCase() + inspection.status.slice(1)"></span></td><td class="px-6 py-4"><button @click="openReviewModal(inspection)" class="px-4 py-2 bg-blue-500 text-white text-sm font-medium rounded-lg hover:bg-blue-600"><i class="fa-solid fa-eye mr-1"></i> Review</button></td></tr></template></tbody></table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INSPECTIONS PAGE -->
+                <div x-show="activePage === 'inspections'" x-cloak>
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between"><h2 class="font-bold text-slate-800"><i class="fa-solid fa-clipboard-list text-blue-500 mr-2"></i>All Inspections</h2>
+                            <div class="flex gap-2">
+                                <select class="text-sm border border-gray-200 rounded-lg px-3 py-2"><option>All Status</option><option>Pending</option><option>Approved</option><option>Assigned</option></select>
+                                <input type="date" class="text-sm border border-gray-200 rounded-lg px-3 py-2">
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full"><thead class="bg-gray-50"><tr><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">ID</th><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Date</th><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Shift</th><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Inspector</th><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Issues</th><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Status</th><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Action</th></tr></thead>
+                            <tbody class="divide-y divide-gray-100"><template x-for="inspection in inspections" :key="inspection.id"><tr class="hover:bg-gray-50"><td class="px-6 py-4 text-sm text-slate-500" x-text="'#INS-00' + inspection.id"></td><td class="px-6 py-4 text-sm text-slate-800" x-text="inspection.date"></td><td class="px-6 py-4 text-sm text-slate-600" x-text="'Shift ' + inspection.shift"></td><td class="px-6 py-4"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center text-emerald-600 font-bold text-sm" x-text="inspection.inspector.charAt(0)"></div><span class="text-sm text-slate-800" x-text="inspection.inspector"></span></div></td><td class="px-6 py-4"><span class="px-2 py-1 text-xs font-medium rounded-full" :class="inspection.issues > 0 ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'" x-text="inspection.issues + ' issues'"></span></td><td class="px-6 py-4"><span class="px-3 py-1 text-xs font-medium rounded-full" :class="{'bg-amber-100 text-amber-700': inspection.status === 'pending','bg-emerald-100 text-emerald-700': inspection.status === 'approved','bg-blue-100 text-blue-700': inspection.status === 'assigned'}" x-text="inspection.status.charAt(0).toUpperCase() + inspection.status.slice(1)"></span></td><td class="px-6 py-4"><button @click="openReviewModal(inspection)" class="px-4 py-2 bg-blue-500 text-white text-sm font-medium rounded-lg hover:bg-blue-600"><i class="fa-solid fa-eye mr-1"></i> Review</button></td></tr></template></tbody></table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WORK ORDERS PAGE -->
+                <div x-show="activePage === 'workorders'" x-cloak>
+                    <div class="flex gap-4 mb-6">
+                        <div class="flex-1 bg-white rounded-xl p-4 border border-gray-100"><div class="flex items-center gap-3"><div class="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center"><i class="fa-solid fa-clock text-amber-600"></i></div><div><p class="text-2xl font-bold text-slate-800">5</p><p class="text-xs text-slate-500">Pending</p></div></div></div>
+                        <div class="flex-1 bg-white rounded-xl p-4 border border-gray-100"><div class="flex items-center gap-3"><div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center"><i class="fa-solid fa-hammer text-blue-600"></i></div><div><p class="text-2xl font-bold text-slate-800">3</p><p class="text-xs text-slate-500">In Progress</p></div></div></div>
+                        <div class="flex-1 bg-white rounded-xl p-4 border border-gray-100"><div class="flex items-center gap-3"><div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center"><i class="fa-solid fa-check text-emerald-600"></i></div><div><p class="text-2xl font-bold text-slate-800">28</p><p class="text-xs text-slate-500">Completed</p></div></div></div>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between"><h2 class="font-bold text-slate-800"><i class="fa-solid fa-wrench text-blue-500 mr-2"></i>Work Orders</h2><button class="px-4 py-2 bg-blue-500 text-white text-sm font-medium rounded-lg hover:bg-blue-600"><i class="fa-solid fa-plus mr-1"></i> New Order</button></div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full"><thead class="bg-gray-50"><tr><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">ID</th><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Task</th><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Location</th><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Assigned To</th><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Priority</th><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Status</th></tr></thead>
+                            <tbody class="divide-y divide-gray-100"><template x-for="order in workOrders" :key="order.id"><tr class="hover:bg-gray-50"><td class="px-6 py-4 text-sm text-slate-500" x-text="'#WO-00' + order.id"></td><td class="px-6 py-4 text-sm text-slate-800 font-medium" x-text="order.task"></td><td class="px-6 py-4 text-sm text-slate-600" x-text="order.location"></td><td class="px-6 py-4"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-amber-100 rounded-lg flex items-center justify-center text-amber-600 font-bold text-sm" x-text="order.assignee.charAt(0)"></div><span class="text-sm text-slate-800" x-text="order.assignee"></span></div></td><td class="px-6 py-4"><span class="px-2 py-1 text-xs font-medium rounded-full" :class="order.priority === 'high' ? 'bg-red-100 text-red-700' : order.priority === 'medium' ? 'bg-amber-100 text-amber-700' : 'bg-gray-100 text-gray-700'" x-text="order.priority.charAt(0).toUpperCase() + order.priority.slice(1)"></span></td><td class="px-6 py-4"><span class="px-3 py-1 text-xs font-medium rounded-full" :class="{'bg-amber-100 text-amber-700': order.status === 'pending','bg-blue-100 text-blue-700': order.status === 'in_progress','bg-emerald-100 text-emerald-700': order.status === 'completed'}" x-text="order.status === 'in_progress' ? 'In Progress' : order.status.charAt(0).toUpperCase() + order.status.slice(1)"></span></td></tr></template></tbody></table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TECHNICIANS PAGE -->
+                <div x-show="activePage === 'technicians'" x-cloak>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                        <div class="bg-white rounded-xl p-4 border border-gray-100 text-center"><p class="text-3xl font-bold text-slate-800">20</p><p class="text-xs text-slate-500">Total Staff</p></div>
+                        <div class="bg-white rounded-xl p-4 border border-gray-100 text-center"><p class="text-3xl font-bold text-emerald-600">18</p><p class="text-xs text-slate-500">On Duty</p></div>
+                        <div class="bg-white rounded-xl p-4 border border-gray-100 text-center"><p class="text-3xl font-bold text-amber-600">2</p><p class="text-xs text-slate-500">On Leave</p></div>
+                        <div class="bg-white rounded-xl p-4 border border-gray-100 text-center"><p class="text-3xl font-bold text-blue-600">6</p><p class="text-xs text-slate-500">Active Tasks</p></div>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-100"><h2 class="font-bold text-slate-800"><i class="fa-solid fa-users text-blue-500 mr-2"></i>Technician List</h2></div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full"><thead class="bg-gray-50"><tr><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">ID</th><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Name</th><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Specialization</th><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Shift</th><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Status</th><th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Active Tasks</th></tr></thead>
+                            <tbody class="divide-y divide-gray-100"><template x-for="tech in technicians" :key="tech.id"><tr class="hover:bg-gray-50"><td class="px-6 py-4 text-sm text-slate-500" x-text="tech.id"></td><td class="px-6 py-4"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 font-bold text-sm" x-text="tech.name.split(' ').map(n=>n[0]).join('')"></div><span class="text-sm text-slate-800 font-medium" x-text="tech.name"></span></div></td><td class="px-6 py-4 text-sm text-slate-600" x-text="tech.specialization"></td><td class="px-6 py-4 text-sm text-slate-600" x-text="'Shift ' + tech.shift"></td><td class="px-6 py-4"><span class="px-3 py-1 text-xs font-medium rounded-full" :class="tech.status === 'active' ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-100 text-gray-600'" x-text="tech.status === 'active' ? 'On Duty' : 'Off Duty'"></span></td><td class="px-6 py-4 text-sm text-slate-800 font-medium" x-text="tech.tasks"></td></tr></template></tbody></table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REPORTS PAGE -->
+                <div x-show="activePage === 'reports'" x-cloak>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                            <h3 class="font-bold text-slate-800 mb-4"><i class="fa-solid fa-chart-bar text-blue-500 mr-2"></i>Monthly Summary</h3>
+                            <div class="space-y-4">
+                                <div><div class="flex justify-between text-sm mb-1"><span class="text-slate-600">Total Inspections</span><span class="font-bold">156</span></div><div class="h-3 bg-gray-100 rounded-full"><div class="h-full bg-blue-500 rounded-full" style="width:100%"></div></div></div>
+                                <div><div class="flex justify-between text-sm mb-1"><span class="text-slate-600">Issues Found</span><span class="font-bold">24</span></div><div class="h-3 bg-gray-100 rounded-full"><div class="h-full bg-amber-500 rounded-full" style="width:15%"></div></div></div>
+                                <div><div class="flex justify-between text-sm mb-1"><span class="text-slate-600">Resolved</span><span class="font-bold">22</span></div><div class="h-3 bg-gray-100 rounded-full"><div class="h-full bg-emerald-500 rounded-full" style="width:92%"></div></div></div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                            <h3 class="font-bold text-slate-800 mb-4"><i class="fa-solid fa-chart-pie text-blue-500 mr-2"></i>Issues by Area</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3"><div class="w-4 h-4 bg-blue-500 rounded"></div><span class="text-sm text-slate-600 flex-grow">Runway</span><span class="font-bold text-slate-800">8</span></div>
+                                <div class="flex items-center gap-3"><div class="w-4 h-4 bg-amber-500 rounded"></div><span class="text-sm text-slate-600 flex-grow">Taxiway</span><span class="font-bold text-slate-800">6</span></div>
+                                <div class="flex items-center gap-3"><div class="w-4 h-4 bg-violet-500 rounded"></div><span class="text-sm text-slate-600 flex-grow">Apron</span><span class="font-bold text-slate-800">5</span></div>
+                                <div class="flex items-center gap-3"><div class="w-4 h-4 bg-teal-500 rounded"></div><span class="text-sm text-slate-600 flex-grow">Facilities</span><span class="font-bold text-slate-800">5</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100">
+                        <div class="px-6 py-4 border-b border-gray-100"><h2 class="font-bold text-slate-800"><i class="fa-solid fa-file-pdf text-red-500 mr-2"></i>Download Reports</h2></div>
+                        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <button @click="downloadReport('Desember', '2025')" class="flex items-center gap-4 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 text-left"><div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center"><i class="fa-solid fa-file-pdf text-red-500 text-xl"></i></div><div class="flex-grow"><p class="font-medium text-slate-800">Laporan_Desember_2025.pdf</p><p class="text-xs text-slate-500">2.4 MB</p></div><i class="fa-solid fa-download text-slate-400"></i></button>
+                            <button @click="downloadReport('November', '2025')" class="flex items-center gap-4 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 text-left"><div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center"><i class="fa-solid fa-file-pdf text-red-500 text-xl"></i></div><div class="flex-grow"><p class="font-medium text-slate-800">Laporan_November_2025.pdf</p><p class="text-xs text-slate-500">2.1 MB</p></div><i class="fa-solid fa-download text-slate-400"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div x-show="showModal" x-cloak class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden shadow-2xl" @click.away="showModal = false">
+            <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-gradient-to-r from-blue-500 to-blue-600 text-white"><div><h3 class="font-bold text-lg">Inspection Review</h3><p class="text-sm text-blue-100" x-text="selectedInspection?.date + ' - Shift ' + selectedInspection?.shift"></p></div><button @click="showModal = false" class="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center hover:bg-white/30"><i class="fa-solid fa-xmark"></i></button></div>
+            <div class="p-6 overflow-y-auto max-h-[60vh]">
+                <div class="flex items-center gap-4 mb-6 pb-6 border-b border-gray-100"><div class="w-14 h-14 bg-emerald-100 rounded-xl flex items-center justify-center text-emerald-600 font-bold text-xl" x-text="selectedInspection?.inspector.charAt(0)"></div><div><p class="font-bold text-slate-800" x-text="selectedInspection?.inspector"></p><p class="text-sm text-slate-500">Inspector ID: INS-001</p></div></div>
+                <div class="bg-red-50 rounded-xl p-5 border border-red-100 mb-6" x-show="selectedInspection?.issues > 0"><h4 class="font-bold text-red-800 mb-4"><i class="fa-solid fa-triangle-exclamation mr-2"></i>Reported Issues</h4><div class="bg-white rounded-xl p-4 border border-red-200"><div class="flex justify-between mb-2"><span class="font-medium text-slate-800">Pagar Perimeter - Section B</span><span class="px-2 py-1 bg-red-100 text-red-700 text-xs font-medium rounded-full">High Priority</span></div><p class="text-sm text-slate-600 mb-3">Kerusakan pagar ditemukan di area Taxiway Alpha.</p><div class="bg-gray-100 rounded-xl h-32 flex items-center justify-center text-gray-400"><i class="fa-solid fa-image text-3xl"></i></div></div></div>
+                <div class="bg-gray-50 rounded-xl p-5"><h4 class="font-bold text-slate-800 mb-3">Summary</h4><div class="grid grid-cols-2 gap-4"><div class="bg-white rounded-lg p-3 text-center"><p class="text-2xl font-bold text-emerald-600">14</p><p class="text-xs text-slate-500">Serviceable</p></div><div class="bg-white rounded-lg p-3 text-center"><p class="text-2xl font-bold text-red-600">1</p><p class="text-xs text-slate-500">Unserviceable</p></div></div></div>
+            </div>
+            <div class="px-6 py-4 border-t border-gray-100 bg-gray-50 flex gap-3"><button @click="approveInspection()" class="flex-1 py-3 bg-emerald-500 text-white font-semibold rounded-xl hover:bg-emerald-600 flex items-center justify-center gap-2"><i class="fa-solid fa-check-circle"></i> Approve</button><button @click="assignMaintenance()" class="flex-1 py-3 bg-blue-500 text-white font-semibold rounded-xl hover:bg-blue-600 flex items-center justify-center gap-2"><i class="fa-solid fa-wrench"></i> Assign</button></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div x-show="showToast" x-cloak class="fixed bottom-6 right-6 bg-emerald-500 text-white px-6 py-4 rounded-xl shadow-lg flex items-center gap-3 z-50"><i class="fa-solid fa-check-circle text-xl"></i><span class="font-medium" x-text="toastMessage"></span></div>
+
+    <script>
+        function managerDashboard() {
+            return {
+                activePage: 'dashboard',
+                showModal: false, showToast: false, toastMessage: '', selectedInspection: null,
+                get pageTitle() { return { dashboard: 'Dashboard', inspections: 'Inspections', workorders: 'Work Orders', technicians: 'Technicians', reports: 'Reports' }[this.activePage]; },
+                inspections: [
+                    { id: 1, date: '30 Dec 2025', shift: 'A', inspector: 'Ahmad Suryadi', issues: 1, status: 'pending' },
+                    { id: 2, date: '29 Dec 2025', shift: 'B', inspector: 'Dewi Lestari', issues: 0, status: 'approved' },
+                    { id: 3, date: '29 Dec 2025', shift: 'A', inspector: 'Ahmad Suryadi', issues: 2, status: 'assigned' },
+                    { id: 4, date: '28 Dec 2025', shift: 'C', inspector: 'Rudi Hartono', issues: 0, status: 'approved' },
+                    { id: 5, date: '28 Dec 2025', shift: 'B', inspector: 'Dewi Lestari', issues: 1, status: 'approved' }
+                ],
+                workOrders: [
+                    { id: 1, task: 'Perbaikan Pagar Perimeter', location: 'Taxiway Alpha', assignee: 'Rudi Santoso', priority: 'high', status: 'in_progress' },
+                    { id: 2, task: 'Perbaikan Edge Light', location: 'Runway 04', assignee: 'Budi Pratama', priority: 'medium', status: 'pending' },
+                    { id: 3, task: 'Pembersihan Drainase', location: 'Apron Stand 5', assignee: 'Andi Wijaya', priority: 'low', status: 'in_progress' },
+                    { id: 4, task: 'Pengecatan Marking', location: 'Runway 22', assignee: 'Deni Kurnia', priority: 'medium', status: 'completed' }
+                ],
+                technicians: [
+                    { id: 'TEC-001', name: 'Rudi Santoso', specialization: 'Civil Works', shift: 'A', status: 'active', tasks: 2 },
+                    { id: 'TEC-002', name: 'Budi Pratama', specialization: 'Electrical', shift: 'A', status: 'active', tasks: 1 },
+                    { id: 'TEC-003', name: 'Andi Wijaya', specialization: 'Plumbing', shift: 'A', status: 'active', tasks: 1 },
+                    { id: 'TEC-004', name: 'Deni Kurnia', specialization: 'Painting', shift: 'B', status: 'active', tasks: 0 },
+                    { id: 'TEC-005', name: 'Eko Prasetyo', specialization: 'General', shift: 'B', status: 'inactive', tasks: 0 }
+                ],
+                openReviewModal(i) { this.selectedInspection = i; this.showModal = true; },
+                approveInspection() { if(this.selectedInspection) this.selectedInspection.status = 'approved'; this.showModal = false; this.showToastMessage('Inspection approved!'); },
+                assignMaintenance() { if(this.selectedInspection) this.selectedInspection.status = 'assigned'; this.showModal = false; this.showToastMessage('Work order created!'); },
+                showToastMessage(m) { this.toastMessage = m; this.showToast = true; setTimeout(() => this.showToast = false, 3000); },
+                downloadReport(month, year) {
+                    const content = `================================================================================
+                    LAPORAN INSPEKSI BANDARA HANG NADIM
+                           Bulan: ${month} ${year}
+================================================================================
+
+RINGKASAN EKSEKUTIF
+--------------------
+Total Inspeksi          : 156
+Issue Ditemukan         : 24
+Issue Terselesaikan     : 22
+Tingkat Serviceability  : 98%
+
+DETAIL INSPEKSI PER AREA
+------------------------
+1. RUNWAY 04-22      : 8 issues (7 selesai)
+2. TAXIWAY (A-L)     : 6 issues (6 selesai)
+3. APRON             : 5 issues (5 selesai)
+4. FASILITAS         : 5 issues (4 selesai)
+
+WORK ORDERS: Selesai 28, Proses 5, Pending 3
+TEKNISI: Total 20 (On Duty 18)
+
+================================================================================
+                     Disiapkan oleh: Field Manager
+                     Tanggal: ${new Date().toLocaleDateString('id-ID')}
+================================================================================`;
+                    const blob = new Blob([content], { type: 'text/plain' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `Laporan_${month}_${year}.txt`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    this.showToastMessage(`Download: Laporan_${month}_${year}.txt`);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
